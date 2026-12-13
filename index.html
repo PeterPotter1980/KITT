@@ -59,7 +59,7 @@
     box-shadow: 0 28px 70px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
     padding: 20px;
     display: grid;
-    gap: 32px;
+    gap: 28px;
   }
 
   /* 8-Segment Discrete Larson Scanner */
@@ -92,7 +92,6 @@
     14% { background: #ff3a26; box-shadow: 0 0 14px var(--red), inset 0 0 4px #ffd9d2; }
     28% { background: #731109; box-shadow: 0 0 5px rgba(255,40,23,.35); }
   }
-  .chassis.pursuit .larson-seg { animation-duration: 1.05s; }
   @media (prefers-reduced-motion: reduce) {
     .larson-seg { animation: none; }
     .larson-seg:nth-child(4), .larson-seg:nth-child(5) { background: var(--red); }
@@ -109,6 +108,7 @@
     gap: 22px;
     align-items: center;
   }
+  /* Voice Modulator + Status Lamp Stack (1982 KITT Dash) */
   .kitt-pod {
     display: grid;
     grid-template-columns: 96px 58px;
@@ -138,7 +138,10 @@
     .vcol.center .vled.on, .vcol.side .vled.on { animation: none; }
   }
 
-  .status-lamps { display: grid; gap: 5px; }
+  .status-lamps {
+    display: grid;
+    gap: 5px;
+  }
   .lamp {
     font: 700 10px/1 var(--mono);
     letter-spacing: .06em;
@@ -154,18 +157,7 @@
   .lamp.p1 { background: #0a2e14; border-color: var(--green); color: #b5ffca; }
   .lamp.p2 { background: #062830; border-color: var(--cyan); color: #b5f6ff; }
 
-  .hero-main { display: grid; gap: 10px; }
-  .sys-id {
-    font: 12px var(--mono);
-    color: var(--amber);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+  .chassis.pursuit .larson-seg { animation-duration: 1.05s; }
   .pursuit-toggle {
     cursor: pointer;
     background: #2b0805;
@@ -181,6 +173,14 @@
     color: #fff;
     box-shadow: 0 0 14px var(--red);
   }
+
+  .hero-main { display: grid; gap: 10px; }
+  .sys-id {
+    font: 12px var(--mono);
+    color: var(--amber);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
   h1 {
     margin: 0;
     font: 700 clamp(32px, 5vw, 54px)/0.98 var(--display);
@@ -189,13 +189,11 @@
   }
   h1 span.red { color: var(--red); text-shadow: 0 0 18px rgba(255,40,23,.4); }
   h1 span.cyan { color: var(--cyan); text-shadow: 0 0 18px rgba(0,229,255,.4); }
-  .hero-copy { margin: 0; color: var(--text); max-width: 66ch; font-size: 16px; }
-  .hero-sub { margin: 0; color: var(--muted); max-width: 66ch; font-size: 14.5px; }
-  .hero-note { font: 12.5px var(--mono); color: var(--muted); }
-
+  .hero-copy { margin: 0; color: var(--text); max-width: 64ch; font-size: 16px; }
+  .hero-sub { margin: 0; color: var(--muted); max-width: 64ch; font-size: 14.5px; }
   .telemetry-strip {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
     padding-top: 10px;
     border-top: 1px solid #211c1a;
@@ -204,12 +202,12 @@
     background: #050404;
     border: 1px solid #26211f;
     box-shadow: inset 0 0 10px #000;
-    padding: 7px 10px;
+    padding: 6px 8px;
     display: grid;
     gap: 2px;
   }
   .seg-readout b {
-    font: 24px/1 var(--mono);
+    font: 22px/1 var(--mono);
     color: var(--amber);
     text-shadow: 0 0 8px rgba(255,176,0,.4);
   }
@@ -277,8 +275,8 @@
   nav.fn-pod a.holo-key:hover { border-color: var(--cyan); }
   nav.fn-pod a.holo-key:hover i { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
 
-  /* Section Headings */
-  section { scroll-margin-top: 72px; display: grid; gap: 14px; }
+  /* Section Headings (Varied, Non-Template) */
+  section { scroll-margin-top: 70px; display: grid; gap: 14px; }
   .sec-bar {
     display: flex;
     justify-content: space-between;
@@ -332,7 +330,7 @@
     box-shadow: inset 0 0 28px #000;
     padding: 14px;
     display: grid;
-    grid-template-columns: 1fr 330px;
+    grid-template-columns: 1fr 310px;
     gap: 16px;
     align-items: center;
   }
@@ -355,15 +353,14 @@
   .crt-details h3 { margin: 0; font: 700 22px var(--display); text-transform: uppercase; color: var(--amber); }
   .crt-details p { margin: 0; color: var(--muted); font-size: 14px; }
   .crt-details ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; color: var(--text); }
-  .crt-details .pick-note { border-left: 2px solid var(--red); padding: 6px 10px; background: #180907; font-size: 13px; color: var(--text); }
   .crt-details code { font: 12px var(--mono); color: var(--green); background: #08130b; padding: 4px 8px; border: 1px solid #16331e; }
 
   /* Diagnostic Comparison Matrix */
   .table-scroll { overflow-x: auto; border: 1px solid var(--line); background: #0c0b0b; }
   .compare { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .compare th, .compare td { padding: 9px 12px; border-bottom: 1px solid #1f1b19; text-align: left; vertical-align: top; }
+  .compare th, .compare td { padding: 9px 12px; border-bottom: 1px solid #1f1b19; text-align: left; }
   .compare thead th { font: 600 12px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--amber); background: #121010; }
-  .compare tbody th { color: var(--text); font-weight: 600; width: 22%; }
+  .compare tbody th { color: var(--text); font-weight: 600; }
   .compare td { color: var(--muted); }
   .compare code { font: 12px var(--mono); color: var(--green); }
 
@@ -371,7 +368,7 @@
   .clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .clips.portrait { grid-template-columns: repeat(2, minmax(0, 300px)); }
   .clip, .shot, .theme-shot { margin: 0; display: grid; gap: 6px; align-content: start; }
-  .clip video {
+  .clip video, .crt-frame {
     width: 100%; height: auto; display: block; background: #000;
     border: 2px solid #292321;
     box-shadow: inset 0 0 18px #000;
@@ -380,8 +377,8 @@
     all: unset; cursor: zoom-in; display: block; background: #000;
     border: 2px solid #292321; position: relative; overflow: hidden; line-height: 0;
   }
-  .shot button:hover, .shot button:focus-visible, .theme-shot button:hover, .theme-shot button:focus-visible { border-color: var(--red); }
-  .shot.cyan-shot button:hover, .shot.cyan-shot button:focus-visible { border-color: var(--cyan); }
+  .shot button:hover, .theme-shot button:hover { border-color: var(--red); }
+  .shot.cyan-shot button:hover { border-color: var(--cyan); }
   .shot img, .theme-shot img { width: 100%; height: auto; display: block; }
   .clip figcaption, .shot figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
   .clip figcaption b, .shot figcaption b {
@@ -420,8 +417,6 @@
   ul.list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; }
   ul.list li::marker { color: var(--red); }
   ul.list.c li::marker { color: var(--cyan); }
-  ul.list ul { margin-top: 6px; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); }
-  code { font: 13px var(--mono); color: var(--green); background: #09130b; padding: 1px 5px; border-radius: 2px; }
 
   /* Brand Badges */
   .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
@@ -443,6 +438,16 @@
   .led-bars span.a { background: var(--amber); }
   .led-bars span.r { background: var(--red); }
 
+  /* FLAG Commlink Terminal */
+  .commlink {
+    background: #050b07;
+    border: 1px solid #194225;
+    padding: 14px 16px;
+    font: 13.5px/1.6 var(--mono);
+    color: #b7f5c7;
+  }
+  .commlink b { color: var(--green); }
+
   /* Changelog Details */
   details.log-item {
     background: var(--panel);
@@ -456,6 +461,8 @@
     letter-spacing: .06em;
     color: var(--amber);
   }
+  details.log-item.cyan { border-color: #0e4f5c; }
+  details.log-item.cyan summary { color: var(--cyan); }
   details.log-item ul { margin-top: 10px; }
 
   /* Safety Alert Box */
@@ -497,7 +504,7 @@
     .console-hero, .selector-bay, .crt-bay { grid-template-columns: 1fr; }
     .kitt-pod { grid-template-columns: 1fr 80px; }
     .voice-mod { height: 78px; }
-    .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+    .telemetry-strip { grid-template-columns: repeat(3, 1fr); }
     nav.fn-pod { grid-template-columns: repeat(2, 1fr); }
     .theme-strip { grid-template-columns: repeat(3, 1fr); }
   }
@@ -533,70 +540,68 @@
     </div>
 
     <div class="hero-main">
-      <div class="sys-id">
-        <span>Android Head-Unit Launchers · Knight Industries 2000</span>
+      <div class="sys-id" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span>Knight Industries 2000 // Chassis KNIGHT-2000</span>
         <button type="button" class="pursuit-toggle" id="pursuit-btn">Pursuit Mode: OFF</button>
       </div>
       <h1>KITT <span class="red">Launcher</span> &amp; <span class="cyan">Holo</span></h1>
-      <p class="hero-copy">A Knight Rider home screen for Android car head units. It replaces the stock launcher with an authentic KITT cockpit, adds an OBD-II car scanner, a sarcastic AI co-pilot that sees your live telemetry, turn-by-turn navigation, an entertainment streaming hub, and the signature red scanner light.</p>
-      <p class="hero-sub">Now available in <b>four dedicated standalone editions</b>: classic <b>KITT Launcher</b> (portrait), <b>KITT Launcher.2</b> (7–10" landscape), <b>KITT Holo Landscape</b> (3D turntable &amp; live telemetry callouts), and <b>KITT Holo Portrait</b> (tall Tesla-style 3D cockpit). Native Kotlin and Jetpack Compose, Android 7.0+, zero Google Play Services and zero telemetry.</p>
-      <div class="hero-note">Latest: <b>v2.4.1</b> across all four editions. Free APKs. Android 7.0+. Open-source releases.</div>
+      <p class="hero-copy">Replaces your Android head-unit home screen with an authentic Knight Rider cockpit: OBD-II scanner, sarcastic AI co-pilot, turn-by-turn navigation, Piradex entertainment hub, and the sweeping red scanner light.</p>
+      <p class="hero-sub">Four dedicated standalone editions in native Kotlin &amp; Jetpack Compose. Android 7.0+, zero Google Play Services, zero telemetry.</p>
       <div class="telemetry-strip">
-        <div class="seg-readout"><b class="c">4</b><small>Editions</small></div>
+        <div class="seg-readout"><b class="c">04</b><small>Editions</small></div>
         <div class="seg-readout"><b class="r">11</b><small>Themes</small></div>
-        <div class="seg-readout"><b>7</b><small>Driver Widgets</small></div>
-        <div class="seg-readout"><b>12</b><small>Maker Profiles</small></div>
+        <div class="seg-readout"><b>07</b><small>Widgets</small></div>
+        <div class="seg-readout"><b>12</b><small>Makers</small></div>
+        <div class="seg-readout"><b class="c">2.4.1</b><small>Release</small></div>
       </div>
     </div>
 
     <div class="mode-pod">
       <a class="dash-btn r" href="https://github.com/PeterPotter1980/KITT/releases?q=kitt-v">KITT Launcher <small>Portrait</small></a>
-      <a class="dash-btn a" href="https://github.com/PeterPotter1980/KITT/releases?q=kitt2-v">KITT Launcher.2 <small>7–10" Land</small></a>
-      <a class="dash-btn c" href="https://github.com/PeterPotter1980/KITT/releases?q=holo-landscape-v">KITT Holo Landscape <small>3D HUD</small></a>
-      <a class="dash-btn s" href="https://github.com/PeterPotter1980/KITT/releases?q=holo-portrait-v">KITT Holo Portrait <small>3D Tall</small></a>
+      <a class="dash-btn a" href="https://github.com/PeterPotter1980/KITT/releases?q=kitt2-v">Launcher.2 <small>7–10" Land</small></a>
+      <a class="dash-btn c" href="https://github.com/PeterPotter1980/KITT/releases?q=holo-landscape-v">Holo Landscape <small>3D HUD</small></a>
+      <a class="dash-btn s" href="https://github.com/PeterPotter1980/KITT/releases?q=holo-portrait-v">Holo Portrait <small>3D Tall</small></a>
       <a class="dash-btn g" href="#install">Install Guide <small>APK</small></a>
     </div>
   </header>
 
   <!-- 5-Button Function Pod Nav -->
-  <nav class="fn-pod" aria-label="Sections">
-    <a href="#editions"><i></i>01 · Four Editions</a>
+  <nav class="fn-pod" aria-label="Console Sections">
+    <a href="#editions"><i></i>01 · Editions</a>
     <a href="#holo" class="holo-key"><i></i>02 · Action &amp; Holo</a>
     <a href="#entertainment"><i></i>03 · Media &amp; Widgets</a>
     <a href="#kitt"><i></i>04 · KITT AI &amp; OBD</a>
-    <a href="#install"><i></i>05 · Install &amp; Updates</a>
+    <a href="#install"><i></i>05 · Install &amp; Log</a>
   </nav>
 
-  <!-- Which one? Four Dedicated Apps -->
+  <!-- 01: Interactive 4-Edition Cockpit Selector + Comparison Matrix -->
   <section id="editions">
     <div class="sec-bar">
-      <h2>Which one?</h2>
-      <span>FOUR DEDICATED APPS</span>
+      <h2>Cockpit Edition Selector</h2>
+      <span>4 Standalone APKs · Side-by-Side Compatible</span>
     </div>
-    <p class="sec-intro">Each edition is built specifically for its form factor and screen geometry with its own dedicated layout, app ID, and auto-update channel. You can install all four side by side to compare them.</p>
 
     <div class="selector-bay">
       <div class="ed-tabs" role="tablist">
-        <button class="ed-tab active" data-ed="kitt">KITT Launcher <small>Big portrait screens · 11"–13" Tesla-style</small></button>
-        <button class="ed-tab a" data-ed="kitt2">KITT Launcher.2 <small>7" to 10" landscape · 1024×600, 1280×720, 1280×800</small></button>
-        <button class="ed-tab c" data-ed="holo-l">KITT Holo Landscape <small>7" to 10" landscape · 3D Hologram Cockpit</small></button>
-        <button class="ed-tab s" data-ed="holo-p">KITT Holo Portrait <small>Big portrait screens · 3D Hologram Cockpit</small></button>
+        <button class="ed-tab active" data-ed="kitt">KITT Launcher <small>11"–13" Portrait · Classic</small></button>
+        <button class="ed-tab a" data-ed="kitt2">KITT Launcher.2 <small>7"–10" Landscape · Side Rail</small></button>
+        <button class="ed-tab c" data-ed="holo-l">KITT Holo Landscape <small>7"–10" Landscape · 3D Turntable</small></button>
+        <button class="ed-tab s" data-ed="holo-p">KITT Holo Portrait <small>11"–13" Portrait · 3D Turntable</small></button>
       </div>
 
       <div class="crt-bay">
         <div class="crt-monitor">
-          <img id="ed-img" src="screenshots/drive-thumb.webp" alt="KITT Launcher Drive page on a portrait screen">
+          <img id="ed-img" src="screenshots/drive-thumb.webp" alt="Selected edition preview">
         </div>
         <div class="crt-details">
           <h3 id="ed-title">KITT Launcher</h3>
-          <p id="ed-desc">The original full-detail cockpit. Laid out for tall 9:16 vertical displays: navigation map on top, instrument dials and apps in the center, and a dedicated multi-touch trip and media dock below.</p>
+          <p id="ed-desc">The original full-detail 9:16 vertical cockpit: navigation map on top, instrument dials and apps in the center, and a dedicated multi-touch trip and media dock below.</p>
           <ul id="ed-bullets">
             <li>Full animations at high refresh rates on portrait head units.</li>
-            <li>Optimized for vertical dash panels with stacked telemetry clusters.</li>
+            <li>Optimized for vertical Tesla-style dash panels (11"–13").</li>
           </ul>
-          <div class="pick-note" id="ed-pick"><b>Pick it if</b> your car has a vertical touchscreen (Tesla-style 11" to 13") and you want the classic red Knight Rider instrument layout.</div>
           <code id="ed-pkg">com.aiconsole.knightriderlauncher</code>
-          <a id="ed-dl" class="dash-btn r" href="https://github.com/PeterPotter1980/KITT/releases?q=kitt-v">Download KITT Launcher <small>APK</small></a>
+          <a id="ed-dl" class="dash-btn r" href="https://github.com/PeterPotter1980/KITT/releases?q=kitt-v">Download v2.4.1 <small>APK</small></a>
         </div>
       </div>
     </div>
@@ -605,52 +610,50 @@
       <table class="compare">
         <thead>
           <tr>
-            <th scope="col">Feature</th>
-            <th scope="col">KITT Launcher</th>
-            <th scope="col">KITT Launcher.2</th>
-            <th scope="col">Holo Landscape</th>
-            <th scope="col">Holo Portrait</th>
+            <th>Subsystem</th>
+            <th>KITT Launcher</th>
+            <th>KITT Launcher.2</th>
+            <th>Holo Landscape</th>
+            <th>Holo Portrait</th>
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Target Hardware</th><td>11"–13" Portrait</td><td>7"–10" Landscape</td><td>7"–10" Landscape</td><td>11"–13" Portrait</td></tr>
-          <tr><th scope="row">Cockpit Style</th><td>Classic KITT Console</td><td>Classic KITT Side Rail</td><td>3D Hologram Cockpit</td><td>3D Hologram Cockpit</td></tr>
-          <tr><th scope="row">3D Vehicle Turntable</th><td>—</td><td>—</td><td>72-Angle Manual Spin</td><td>72-Angle Manual Spin</td></tr>
-          <tr><th scope="row">Live Telemetry Callouts</th><td>Gauges Page</td><td>Gauges Page</td><td>Pinned Vehicle Badges</td><td>Pinned Vehicle Badges</td></tr>
-          <tr><th scope="row">Film Cockpit Redesigns</th><td>Color Themes</td><td>Color Themes</td><td>Terminator / RoboCop / BTTF</td><td>Terminator / RoboCop / BTTF</td></tr>
-          <tr><th scope="row">Entertainment Hub</th><td>Yes (v2.2)</td><td>Yes (v2.2)</td><td>Yes (v2.2)</td><td>Yes (v2.2)</td></tr>
-          <tr><th scope="row">Built-In Cockpit Widgets</th><td>All 7</td><td>All 7</td><td>All 7 with Film Frames</td><td>All 7 with Film Frames</td></tr>
-          <tr><th scope="row">16-Band Visualizer</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Package Name</th><td><code>com.aiconsole.knightriderlauncher</code></td><td><code>com.aiconsole.kittlauncher2</code></td><td><code>com.aiconsole.kitthololandscape</code></td><td><code>com.aiconsole.kittholoportrait</code></td></tr>
+          <tr><th>Target Hardware</th><td>11"–13" Portrait</td><td>7"–10" Landscape</td><td>7"–10" Landscape</td><td>11"–13" Portrait</td></tr>
+          <tr><th>Cockpit Style</th><td>Classic KITT Console</td><td>Classic Side Rail</td><td>3D Hologram Cockpit</td><td>3D Hologram Cockpit</td></tr>
+          <tr><th>3D Vehicle Turntable</th><td>—</td><td>—</td><td>72-Angle Manual Spin</td><td>72-Angle Manual Spin</td></tr>
+          <tr><th>Live Telemetry Callouts</th><td>Gauges Page</td><td>Gauges Page</td><td>Pinned Vehicle Badges</td><td>Pinned Vehicle Badges</td></tr>
+          <tr><th>Film Cockpit Redesigns</th><td>Color Themes</td><td>Color Themes</td><td>Terminator / RoboCop / BTTF</td><td>Terminator / RoboCop / BTTF</td></tr>
+          <tr><th>Entertainment Hub</th><td>Yes (v2.2)</td><td>Yes (v2.2)</td><td>Yes (v2.2)</td><td>Yes (v2.2)</td></tr>
+          <tr><th>Driver Widgets &amp; 16-Band Viz</th><td>All 7 + Visualizer</td><td>All 7 + Visualizer</td><td>All 7 + Film Frames</td><td>All 7 + Film Frames</td></tr>
+          <tr><th>Package ID</th><td><code>com.aiconsole.knightriderlauncher</code></td><td><code>com.aiconsole.kittlauncher2</code></td><td><code>com.aiconsole.kitthololandscape</code></td><td><code>com.aiconsole.kittholoportrait</code></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- In action -->
+  <!-- 02: Video Demos -->
   <section id="action">
     <div class="sec-bar cyan">
-      <h2>In action</h2>
-      <span>VIDEO DEMOS</span>
+      <h2>Live Video Feed</h2>
+      <span>Auto-plays in view · Tap for fullscreen</span>
     </div>
-    <p class="sec-intro">Watch the launchers running live. Video clips play automatically when in view; tap any clip to enter full screen.</p>
 
     <div class="gallery-sub">KITT Launcher.2 · 7" Landscape</div>
     <div class="clips">
       <figure class="clip">
-        <video src="videos/l2-tour.mp4" poster="videos/l2-tour-poster.webp" width="1024" height="600" muted loop playsinline preload="none" aria-label="Around the pages: Drive, Gauges, Media, AI and Apps from the side rail."></video>
+        <video src="videos/l2-tour.mp4" poster="videos/l2-tour-poster.webp" width="1024" height="600" muted loop playsinline preload="none"></video>
         <figcaption><b>Around the pages</b>Drive, Gauges, Media, AI and Apps from the side rail, with scanner sweeping on top.</figcaption>
       </figure>
       <figure class="clip">
-        <video src="videos/l2-kitt.mp4" poster="videos/l2-kitt-poster.webp" width="1024" height="600" muted loop playsinline preload="none" aria-label="KITT comes online: Link comes up, gauges come alive."></video>
+        <video src="videos/l2-kitt.mp4" poster="videos/l2-kitt-poster.webp" width="1024" height="600" muted loop playsinline preload="none"></video>
         <figcaption><b>KITT comes online</b>Vehicle link connects, gauges activate, and Savage KITT greets you.</figcaption>
       </figure>
       <figure class="clip">
-        <video src="videos/l2-themes.mp4" poster="videos/l2-themes-poster.webp" width="1024" height="600" muted loop playsinline preload="none" aria-label="Themes: KITT, KARR, Outrun and film HUDs."></video>
+        <video src="videos/l2-themes.mp4" poster="videos/l2-themes-poster.webp" width="1024" height="600" muted loop playsinline preload="none"></video>
         <figcaption><b>Themes</b>From KITT and KARR to Outrun and film HUDs, each with tailored scanners.</figcaption>
       </figure>
       <figure class="clip">
-        <video src="videos/l2-editions.mp4" poster="videos/l2-editions-poster.webp" width="1024" height="600" muted loop playsinline preload="none" aria-label="Film editions: Liquid Metal, ED-209, Zion, Hill Valley 2015."></video>
+        <video src="videos/l2-editions.mp4" poster="videos/l2-editions-poster.webp" width="1024" height="600" muted loop playsinline preload="none"></video>
         <figcaption><b>Film editions</b>Liquid Metal, ED-209, Zion, Hill Valley 2015 with dedicated sound effects and accents.</figcaption>
       </figure>
     </div>
@@ -658,525 +661,310 @@
     <div class="gallery-sub">KITT Launcher · 12.1" Portrait</div>
     <div class="clips portrait">
       <figure class="clip">
-        <video src="videos/tour.mp4" poster="videos/tour-poster.webp" width="600" height="862" muted loop playsinline preload="none" aria-label="Around the pages: Drive, Gauges, Media and Apps."></video>
+        <video src="videos/tour.mp4" poster="videos/tour-poster.webp" width="600" height="862" muted loop playsinline preload="none"></video>
         <figcaption><b>Portrait Navigation</b>Drive, Gauges, Media and Apps from the bottom page tabs.</figcaption>
       </figure>
       <figure class="clip">
-        <video src="videos/kitt.mp4" poster="videos/kitt-poster.webp" width="600" height="862" muted loop playsinline preload="none" aria-label="KITT comes online in portrait."></video>
+        <video src="videos/kitt.mp4" poster="videos/kitt-poster.webp" width="600" height="862" muted loop playsinline preload="none"></video>
         <figcaption><b>KITT Telemetry</b>Map tracking, full-height gauge walls, and live voice synthesis.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- KITT Holo -->
+  <!-- 02b: KITT Holo -->
   <section id="holo">
     <div class="sec-bar cyan">
-      <h2>KITT Holo</h2>
-      <span>3D HOLOGRAPHIC COCKPIT</span>
+      <h2>KITT Holo · 3D Turntable</h2>
+      <span>72-Angle Blender Wireframe · Tap any frame to enlarge</span>
     </div>
-    <p class="sec-intro">A complete cockpit revolution. The Drive screen projects a rotating 3D wireframe vehicle hologram rendered from 72 pre-rendered Blender vector camera angles. Touch to spin the vehicle manually with smooth velocity-decay physics, or let it rotate at cruising speed. Direct vehicle PID callouts float around the body with tap-to-expand telemetry cards.</p>
+    <p class="sec-intro">The Drive screen projects a rotating 3D wireframe vehicle hologram rendered from 72 camera angles. Swipe to spin with velocity-decay physics, or tap pinned PID callouts around the body to expand live telemetry.</p>
 
     <div class="gallery-sub" style="color:var(--cyan)">Holo Landscape Cockpits</div>
     <div class="shots landscape">
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/landscape-01-drive-kitt-car.webp" aria-label="Enlarge: Classic KITT Holo 3D Cockpit"><img src="screenshots/landscape-01-drive-kitt-car-thumb.webp" width="640" height="360" loading="lazy" alt="Classic KITT Holo: 3D wireframe vehicle turntable with live telemetry callout badges"></button>
+        <button type="button" data-full="screenshots/landscape-01-drive-kitt-car.webp"><img src="screenshots/landscape-01-drive-kitt-car-thumb.webp" width="640" height="360" loading="lazy" alt="Classic KITT Holo: 3D wireframe vehicle turntable with live telemetry callout badges"></button>
         <figcaption><b>Classic KITT 3D Wireframe</b>Rotating holographic sports coupe with coolant, revs, and tire pressure callouts.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/landscape-03-drive-terminator-car.webp" aria-label="Enlarge: Cyberdyne Terminator T-800 Vision"><img src="screenshots/landscape-03-drive-terminator-car-thumb.webp" width="640" height="360" loading="lazy" alt="Terminator T-800 Vision: crimson HUD with targeting telemetry and threat assessment"></button>
+        <button type="button" data-full="screenshots/landscape-03-drive-terminator-car.webp"><img src="screenshots/landscape-03-drive-terminator-car-thumb.webp" width="640" height="360" loading="lazy" alt="Terminator T-800 Vision: crimson HUD with targeting telemetry and threat assessment"></button>
         <figcaption><b>Cyberdyne T-800 HUD</b>Crimson vehicle wireframe, 6502 machine code readout, and live threat telemetry.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/landscape-04-drive-robocop-car.webp" aria-label="Enlarge: OmniCorp RoboCop Visor HUD"><img src="screenshots/landscape-04-drive-robocop-car-thumb.webp" width="640" height="360" loading="lazy" alt="RoboCop Visor HUD: cold blue glow with prime directives and tactical grid"></button>
+        <button type="button" data-full="screenshots/landscape-04-drive-robocop-car.webp"><img src="screenshots/landscape-04-drive-robocop-car-thumb.webp" width="640" height="360" loading="lazy" alt="RoboCop Visor HUD: cold blue glow with prime directives and tactical grid"></button>
         <figcaption><b>OmniCorp Visor HUD</b>Tactical vehicle telemetry grid, targeting reticles, and Prime Directives.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/landscape-06-drive-back-to-the-future-car.webp" aria-label="Enlarge: DeLorean Time Circuits Cockpit"><img src="screenshots/landscape-06-drive-back-to-the-future-car-thumb.webp" width="640" height="360" loading="lazy" alt="Back to the Future: DeLorean time circuits, flux capacitor, and speed streaks"></button>
+        <button type="button" data-full="screenshots/landscape-06-drive-back-to-the-future-car.webp"><img src="screenshots/landscape-06-drive-back-to-the-future-car-thumb.webp" width="640" height="360" loading="lazy" alt="Back to the Future: DeLorean time circuits, flux capacitor, and speed streaks"></button>
         <figcaption><b>DeLorean 1985 / 2015</b>Authentic destination/present/last-departed time circuits and flux capacitor.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/landscape-07-gauges-kitt.webp" aria-label="Enlarge: Holo Multi-Gauge Matrix"><img src="screenshots/landscape-07-gauges-kitt-thumb.webp" width="640" height="360" loading="lazy" alt="Holo 11-Style Multi-Gauge Matrix with peak hold markers"></button>
+        <button type="button" data-full="screenshots/landscape-07-gauges-kitt.webp"><img src="screenshots/landscape-07-gauges-kitt-thumb.webp" width="640" height="360" loading="lazy" alt="Holo 11-Style Multi-Gauge Matrix with peak hold markers"></button>
         <figcaption><b>Holo Instrumentation Matrix</b>11 selectable gauge styles with peak hold and warning thresholds.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/landscape-08-entertainment.webp" aria-label="Enlarge: Entertainment Hub"><img src="screenshots/landscape-08-entertainment-thumb.webp" width="640" height="360" loading="lazy" alt="Entertainment Hub with Piradex streaming directories and retro arcade games"></button>
-        <figcaption><b>Entertainment Hub</b>Live sports streaming, Live TV channels, free movies &amp; TV, and retro arcade emulation with vector brand emblems.</figcaption>
+        <button type="button" data-full="screenshots/landscape-08-entertainment.webp"><img src="screenshots/landscape-08-entertainment-thumb.webp" width="640" height="360" loading="lazy" alt="Entertainment Hub with Piradex streaming directories and retro arcade games"></button>
+        <figcaption><b>Entertainment Hub</b>Live sports streaming, Live TV channels, free movies &amp; TV, and retro arcade emulation.</figcaption>
       </figure>
       <figure class="shot cyan-shot" style="grid-column: 1 / -1">
-        <button type="button" data-full="screenshots/landscape-09-widgets.webp" aria-label="Enlarge: Built-in Cockpit Driver Widgets"><img src="screenshots/landscape-09-widgets-thumb.webp" width="640" height="360" loading="lazy" alt="Widgets page displaying all 7 built-in driver cockpit widgets"></button>
-        <figcaption><b>Driver Cockpit Widgets</b>Seven built-in tools: Navigation Waypoints, Parking Sentry Timer, Attitude Gyro, Sound SPL Meter, Dash Memo Pad, Unit Converters, and Battery SOS.</figcaption>
+        <button type="button" data-full="screenshots/landscape-09-widgets.webp"><img src="screenshots/landscape-09-widgets-thumb.webp" width="640" height="360" loading="lazy" alt="Widgets page displaying all 7 built-in driver cockpit widgets"></button>
+        <figcaption><b>Driver Cockpit Widgets</b>Navigation Waypoints, Parking Sentry Timer, Attitude Gyro, Sound SPL Meter, Dash Memo Pad, Unit Converters, and Battery SOS.</figcaption>
       </figure>
     </div>
 
-    <div class="gallery-sub" style="color:var(--sky)">Holo Portrait Cockpits · Tall 9:16 Screens</div>
+    <div class="gallery-sub" style="color:var(--sky)">Holo Portrait Cockpits · Tall 9:16</div>
     <div class="shots portrait">
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/portrait-01-drive-kitt.webp" aria-label="Enlarge: Portrait Classic KITT Cockpit"><img src="screenshots/portrait-01-drive-kitt-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait Classic KITT Drive Screen with 3D turntable and voice modulator"></button>
-        <figcaption><b>Classic KITT Portrait</b>Stacked vertical mission telemetry, 3D hologram vehicle, and red touch dock.</figcaption>
+        <button type="button" data-full="screenshots/portrait-01-drive-kitt.webp"><img src="screenshots/portrait-01-drive-kitt-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait Classic KITT Drive Screen with 3D turntable and voice modulator"></button>
+        <figcaption><b>Classic KITT Portrait</b>Vertical mission telemetry, 3D hologram vehicle, and red touch dock.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/portrait-06-drive-back-to-the-future-car.webp" aria-label="Enlarge: Portrait DeLorean Cockpit"><img src="screenshots/portrait-06-drive-back-to-the-future-car-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait DeLorean Drive Screen with time circuits"></button>
+        <button type="button" data-full="screenshots/portrait-06-drive-back-to-the-future-car.webp"><img src="screenshots/portrait-06-drive-back-to-the-future-car-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait DeLorean Drive Screen with time circuits"></button>
         <figcaption><b>DeLorean Time Circuits</b>Vertical time circuit stack, DOC voice modulator, and 3D turntable.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/portrait-08-entertainment.webp" aria-label="Enlarge: Portrait Entertainment Hub"><img src="screenshots/portrait-08-entertainment-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait Entertainment Hub with Piradex streaming portals"></button>
+        <button type="button" data-full="screenshots/portrait-08-entertainment.webp"><img src="screenshots/portrait-08-entertainment-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait Entertainment Hub with Piradex streaming portals"></button>
         <figcaption><b>Entertainment Hub</b>Piradex Live TV list, sports streaming, and retro games on tall displays.</figcaption>
       </figure>
       <figure class="shot cyan-shot">
-        <button type="button" data-full="screenshots/portrait-09-widgets.webp" aria-label="Enlarge: Portrait Cockpit Widgets"><img src="screenshots/portrait-09-widgets-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait Cockpit Widgets with parking sentry and target navigation"></button>
-        <figcaption><b>Cockpit Driver Widgets</b>Seven built-in driver widgets tailored for full vertical touchscreens.</figcaption>
+        <button type="button" data-full="screenshots/portrait-09-widgets.webp"><img src="screenshots/portrait-09-widgets-thumb.webp" width="360" height="800" loading="lazy" alt="Portrait Cockpit Widgets with parking sentry and target navigation"></button>
+        <figcaption><b>Cockpit Driver Widgets</b>Seven built-in driver widgets tailored for vertical touchscreens.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- Entertainment Hub -->
+  <!-- 03: Entertainment, Widgets & Visualizer -->
   <section id="entertainment">
     <div class="sec-bar">
       <h2>Entertainment Hub</h2>
-      <span>PIRADEX STREAMING &amp; GAMES</span>
+      <span>Piradex Streaming &amp; Retro Arcade</span>
     </div>
-    <p class="sec-intro">The Games screen is now the <b>Entertainment Hub</b> across all menus, side rails, and voice commands. Combines live streaming sports, live TV broadcast directories, on-demand movies, and retro arcade emulation with visual brand recognition emblems.</p>
     <div class="grid-2">
       <div class="hw-panel wide cyan chamfer">
-        <h3>Piradex Live Streaming Portals</h3>
+        <h3>Piradex Live Streaming Portals <small>Sports · TV · Movies</small></h3>
         <ul class="list c">
-          <li><b>Live Sports Streaming:</b> Instant access to sports live streaming portals with match schedules, active streams, and mirror fallbacks for NFL, NBA, MLB, Premier League, UEFA, Formula 1, UFC, boxing, and college athletics.
+          <li><b>Live Sports:</b> Instant portals with match schedules and mirror fallbacks for NFL, NBA, MLB, Premier League, UEFA, F1, UFC, and boxing.
             <div class="badge-row">
-              <span class="brand-badge red">Live Sports</span>
-              <span class="brand-badge cyan">StreamEast</span>
-              <span class="brand-badge amber">Sportsurge</span>
-              <span class="brand-badge green">CrackStreams</span>
-              <span class="brand-badge">BilaSport</span>
-              <span class="brand-badge">FootyBite</span>
+              <span class="brand-badge red">Live Sports</span><span class="brand-badge cyan">StreamEast</span><span class="brand-badge amber">Sportsurge</span><span class="brand-badge green">CrackStreams</span><span class="brand-badge">BilaSport</span><span class="brand-badge">FootyBite</span>
             </div>
           </li>
-          <li><b>Live TV List:</b> Curated live streaming TV directories featuring 24/7 news, music television, weather networks, global broadcast feeds, and local IPTV channels.
+          <li><b>Live TV List:</b> 24/7 news, music, weather, global broadcasts, and IPTV channels.
             <div class="badge-row">
-              <span class="brand-badge cyan">Live TV List</span>
-              <span class="brand-badge red">Pluto TV</span>
-              <span class="brand-badge amber">Xumo Play</span>
-              <span class="brand-badge green">Samsung TV Plus</span>
-              <span class="brand-badge">Plex Live</span>
+              <span class="brand-badge cyan">Live TV</span><span class="brand-badge red">Pluto TV</span><span class="brand-badge amber">Xumo Play</span><span class="brand-badge green">Samsung TV Plus</span><span class="brand-badge">Plex Live</span>
             </div>
           </li>
-          <li><b>Movies &amp; TV Shows:</b> Complete free streaming portals for full-length movies, bingeable series, anime, and documentary cinema.
+          <li><b>Movies &amp; Shows:</b> Free full-length movies, series, anime, and documentaries.
             <div class="badge-row">
-              <span class="brand-badge amber">Movies &amp; TV</span>
-              <span class="brand-badge red">Tubi TV</span>
-              <span class="brand-badge cyan">Fandango</span>
-              <span class="brand-badge green">Crackle</span>
-              <span class="brand-badge">Kanopy</span>
-              <span class="brand-badge">Hoopla</span>
+              <span class="brand-badge amber">Movies &amp; TV</span><span class="brand-badge red">Tubi TV</span><span class="brand-badge cyan">Fandango</span><span class="brand-badge green">Crackle</span><span class="brand-badge">Kanopy</span><span class="brand-badge">Hoopla</span>
             </div>
           </li>
         </ul>
       </div>
 
       <div class="hw-panel">
-        <h3>Visual Brand Recognition</h3>
+        <h3>Visual Brand Emblems &amp; Retro Arcade</h3>
         <ul class="list">
-          <li><b>Visual Emblems:</b> No more generic text buttons. Every site card features a distinctive vector brand badge and themed visual layout so drivers can identify destinations instantly at a glance.</li>
-          <li><b>High-Contrast Badges:</b> Emblems adapt dynamically to your cockpit theme (KITT red, Terminator amber/crimson, Matrix green phosphor, RoboCop visor blue).</li>
+          <li><b>Vector Brand Badges:</b> Distinct high-contrast emblems adapt dynamically to KITT, Terminator, Matrix, and RoboCop themes.</li>
+          <li><b>RetroTV Web Emulators:</b> RetroGames.cc, PlayClassic, ClassicReload, webЯcade, Internet Arcade, MS-DOS with USB/BT gamepad + touch D-pad.</li>
         </ul>
       </div>
 
       <div class="hw-panel">
-        <h3>Audio Focus &amp; Video Protection</h3>
+        <h3>Audio Focus &amp; Renderer Isolation</h3>
         <ul class="list">
-          <li><b>Audio Playback Protection:</b> Fixed video playback stopping after &lt; 1 second on streaming services (Tubi, Pluto, YouTube) by preventing spurious audio-focus drops.</li>
-          <li><b>Background Playback:</b> Video audio continues seamlessly when navigating between pages or checking live OBD gauges.</li>
-          <li><b>Renderer Isolation:</b> Stuck heavy web pages fail safely without freezing the head unit.</li>
-        </ul>
-      </div>
-
-      <div class="hw-panel wide">
-        <h3>Retro Arcade Suite (from RetroTV)</h3>
-        <ul class="list">
-          <li><b>One-Tap Web Emulators:</b> RetroGames.cc, PlayClassic, ClassicReload, webЯcade, Internet Arcade, MS-DOS archives.</li>
-          <li><b>Gamepad Support:</b> Full USB and Bluetooth controller mapping; analog sticks map to virtual D-pads with zero input lag.</li>
-          <li><b>On-Screen Touch Pad:</b> Retro directional pad and fire buttons for touchscreens when no gamepad is connected.</li>
+          <li><b>No 1-Second Cutouts:</b> Prevents spurious audio-focus drops on Tubi, Pluto, and YouTube.</li>
+          <li><b>Background Playback:</b> Audio keeps playing while checking OBD gauges; heavy pages fail safely without freezing the head unit.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Driver Cockpit Widgets -->
   <section id="widgets">
     <div class="sec-bar">
-      <h2>Driver Cockpit Widgets</h2>
-      <span>7 BUILT-IN DASH TOOLS</span>
+      <h2>7 Driver Cockpit Widgets</h2>
+      <span>Themed Film Frames</span>
     </div>
-    <p class="sec-intro">Seven native driver widgets built directly into the launcher's Widgets page. Designed specifically for in-car tasks and framed to match all cockpit film themes (KITT scanlines, Terminator HUD brackets, Matrix CRT ticks, DeLorean brushed metal with rivets, RoboCop hazard stripes).</p>
     <div class="grid-2">
-      <div class="hw-panel">
-        <h3>Nav Quick Dispatcher <small>NAVIGATION</small></h3>
-        <p style="margin:0;color:var(--muted)">Instant one-tap routing to your most frequent driver destinations: Home, Work, Gas Stations, EV Fast Chargers, Food, and Parking Lots. Includes a theme-styled rotating compass reticle with live vehicle heading.</p>
-      </div>
-      <div class="hw-panel">
-        <h3>Parking Sentry &amp; Car Finder <small>SECURITY</small></h3>
-        <p style="margin:0;color:var(--muted)">Quick parking meter countdown timer (+15m, +30m, +1h, +2h) with color-coded warning alerts. Remembers your GPS parking spot with "Pin Spot" and gives one-tap walking directions back to your car.</p>
-      </div>
-      <div class="hw-panel">
-        <h3>Attitude Inclinometer &amp; Gyro <small>OFF-ROAD / ATTITUDE</small></h3>
-        <p style="margin:0;color:var(--muted)">Real-time pitch ladder, roll degree indicators, and artificial horizon level sensor. Crucial for trucks, off-road driving, steep mountain grades, and towing stability.</p>
-      </div>
-      <div class="hw-panel">
-        <h3>Cabin Decibel Sound Meter <small>ACOUSTICS</small></h3>
-        <p style="margin:0;color:var(--muted)">Live cabin noise SPL monitor with an animated 16-segment acoustic bar spectrum and persistent peak hold marker. Measures highway tire drone, exhaust rumble, and audio system volume.</p>
-      </div>
-      <div class="hw-panel">
-        <h3>Cockpit Dash Scratchpad <small>MEMORY</small></h3>
-        <p style="margin:0;color:var(--muted)">Persistent dash memo pad for quick notes, gate codes, parking spot numbers, and mileage logs. Features one-tap themed stamp tags: URGENT, MAINT, NOTE, and OBD.</p>
-      </div>
-      <div class="hw-panel">
-        <h3>Tire Pressure &amp; Speed Converter <small>UNITS</small></h3>
-        <p style="margin:0;color:var(--muted)">Instant two-way conversions for car specs: Tire Pressure (PSI ↔ Bar ↔ kPa) with quick-step buttons, and Speed (MPH ↔ KM/H) with preset highway markers.</p>
-      </div>
+      <div class="hw-panel"><h3>Nav Quick Dispatcher <small>NAVIGATION</small></h3><p style="margin:0;color:var(--muted)">One-tap routing to Home, Work, Gas, EV Fast Chargers, Food, and Parking with a live heading compass reticle.</p></div>
+      <div class="hw-panel"><h3>Parking Sentry &amp; Car Finder <small>SECURITY</small></h3><p style="margin:0;color:var(--muted)">Meter countdown (+15m to +2h) with GPS "Pin Spot" memory and one-tap walking directions back to your car.</p></div>
+      <div class="hw-panel"><h3>Attitude Inclinometer &amp; Gyro <small>OFF-ROAD</small></h3><p style="margin:0;color:var(--muted)">Real-time pitch ladder, roll degrees, and artificial horizon for trucks, trails, and mountain grades.</p></div>
+      <div class="hw-panel"><h3>Cabin Decibel Sound Meter <small>ACOUSTICS</small></h3><p style="margin:0;color:var(--muted)">Live SPL monitor with 16-segment bar spectrum and persistent peak hold for exhaust/tire drone.</p></div>
+      <div class="hw-panel"><h3>Cockpit Dash Scratchpad <small>MEMORY</small></h3><p style="margin:0;color:var(--muted)">Persistent memo pad for gate codes, parking spots, and mileage logs with URGENT, MAINT, NOTE, and OBD stamps.</p></div>
+      <div class="hw-panel"><h3>Tire Pressure &amp; Speed <small>UNITS</small></h3><p style="margin:0;color:var(--muted)">Instant two-way PSI ↔ Bar ↔ kPa and MPH ↔ KM/H converters with highway presets.</p></div>
       <div class="hw-panel wide" style="border-color:var(--red);background:#180907">
-        <h3 style="color:var(--red)">Vehicle Emergency &amp; Battery Sentry <small style="color:#ff9c94">SOS / ASSISTANCE</small></h3>
-        <p style="margin:0;color:var(--text)">Monitors 12V alternator charging and resting voltage health with color-coded battery condition alerts. Features instant one-tap dispatch buttons for 911 Emergency SOS and Roadside Assistance.</p>
+        <h3 style="color:var(--red)">Vehicle Emergency &amp; Battery Sentry <small style="color:#ff9c94">SOS / 12V HEALTH</small></h3>
+        <p style="margin:0;color:var(--text)">Monitors 12V alternator charging and resting voltage with color-coded alerts and one-tap 911 SOS / Roadside Assistance dispatch.</p>
       </div>
     </div>
   </section>
 
-  <!-- Music & 16-Band Visualizer -->
   <section id="visualizer">
     <div class="sec-bar cyan">
       <h2>Music &amp; 16-Band Visualizer</h2>
-      <span>AUDIO ENGINE</span>
+      <span>Audio Engine</span>
     </div>
-    <p class="sec-intro">Real-time graphic audio spectrum visualizer integrated into the Media screen and Holo cockpit dock, paired with a unified Music &amp; Radio hub.</p>
     <div class="grid-2">
       <div class="hw-panel cyan">
-        <h3>16-Band Real-Time Audio Visualizer</h3>
+        <h3>16-Band Real-Time FFT Spectrum</h3>
         <div class="led-stack" aria-hidden="true">
           <div class="led-row"><span>SUB 30-60Hz</span><div class="led-bars"><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="a"></span><span class="a"></span><span class="a"></span><span class="r"></span><span class="r"></span><span class="r"></span><span></span><span></span></div></div>
           <div class="led-row"><span>MID 500-2kHz</span><div class="led-bars"><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="a"></span><span class="a"></span><span class="a"></span><span class="r"></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
           <div class="led-row"><span>HIGH 8-16kHz</span><div class="led-bars"><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span><span class="a"></span><span class="a"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
         </div>
         <ul class="list c">
-          <li><b>16 Frequency Bands:</b> Sub-bass (30–60 Hz), mid-bass, midrange, presence, and brilliance (up to 16 kHz).</li>
-          <li><b>Hardware Audio Session Capture:</b> Analyzes live audio output with fast FFT calculation.</li>
-          <li><b>Peak Hold Markers:</b> Persistent indicators mark acoustic peaks with realistic ballistic decay.</li>
-          <li><b>Theme Colors:</b> Scanner red, Terminator amber, Matrix green, or Holo electric cyan.</li>
+          <li><b>Peak Hold Markers:</b> Ballistic decay peaks across 30 Hz–16 kHz.</li>
+          <li><b>Theme-Matched:</b> Scanner red, Terminator amber, Matrix green, or Holo cyan.</li>
         </ul>
       </div>
       <div class="hw-panel">
-        <h3>Music &amp; Internet Radio Hub</h3>
+        <h3>Internet Radio &amp; USB Library</h3>
         <ul class="list">
-          <li><b>Curated Live Radio Stations:</b> One-tap streaming radio presets (Nightdrive Synthwave, 80s Rock, K-Rose Country, Vice City Pop, Lo-Fi Chill, Cyberpunk Industrial, Ambient Space).</li>
-          <li><b>Local USB &amp; Storage Player:</b> Browse local MP3/FLAC music files by folder, artist, and album.</li>
-          <li><b>MediaSession Integration:</b> Displays album art, track progress, and playback controls for Spotify, YouTube Music, Apple Music, and podcast apps.</li>
+          <li><b>Curated Stations:</b> Nightdrive Synthwave, 80s Rock, K-Rose Country, Vice City Pop, Lo-Fi Chill, Cyberpunk Industrial.</li>
+          <li><b>USB &amp; MediaSession:</b> Local MP3/FLAC folder browser plus full Spotify, YouTube Music, and Apple Music controls.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Classic Screens -->
+  <!-- Classic Screens & 11 Themes -->
   <section id="screens">
     <div class="sec-bar">
-      <h2>Classic Screens</h2>
-      <span>TAP TO ENLARGE</span>
+      <h2>Classic Screens &amp; 11 Themes</h2>
+      <span>Tap any screen to enlarge</span>
     </div>
-    <p class="sec-intro">KITT Launcher on a portrait head-unit screen. <a href="#screens-2" style="color:var(--amber)">KITT Launcher.2 on a 7" landscape screen</a> is further down.</p>
+    <div class="gallery-sub">KITT Launcher · Portrait</div>
     <div class="shots">
-      <figure class="shot">
-        <button type="button" data-full="screenshots/drive.webp" aria-label="Enlarge: Drive page"><img src="screenshots/drive-thumb.webp" width="400" height="576" loading="lazy" alt="Drive page: The map follows the car, with speed, tach, vehicle status and the last trip underneath."></button>
-        <figcaption><b>Drive page</b>The map follows the car, with speed, tach, vehicle status and the last trip underneath.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/route.webp" aria-label="Enlarge: Map search"><img src="screenshots/route-thumb.webp" width="400" height="576" loading="lazy" alt="Map search: Search a place, then preview the route with distance, time and arrival."></button>
-        <figcaption><b>Map search</b>Search a place, then preview the route with distance, time and arrival.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/guidance.webp" aria-label="Enlarge: Turn-by-turn"><img src="screenshots/guidance-thumb.webp" width="400" height="576" loading="lazy" alt="Turn-by-turn: The next turn with arrow and distance; KITT says it aloud."></button>
-        <figcaption><b>Turn-by-turn</b>The next turn with arrow and distance; KITT says it aloud.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/kitt.webp" aria-label="Enlarge: KITT"><img src="screenshots/kitt-thumb.webp" width="400" height="576" loading="lazy" alt="KITT: KITT reading the fault codes, with attitude."></button>
-        <figcaption><b>KITT</b>KITT reading fault codes with conversational attitude.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/gauges.webp" aria-label="Enlarge: Gauges"><img src="screenshots/gauges-thumb.webp" width="400" height="576" loading="lazy" alt="Gauges: A full wall of live OBD gauges."></button>
-        <figcaption><b>Gauges</b>Full wall of live OBD diagnostic gauges.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/library.webp" aria-label="Enlarge: Music library"><img src="screenshots/library-thumb.webp" width="400" height="576" loading="lazy" alt="Music library: Browse and search a music app's playlists and artists."></button>
-        <figcaption><b>Music library</b>Browse and search Spotify, YouTube Music or a USB player.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/codes.webp" aria-label="Enlarge: Fault codes"><img src="screenshots/codes-thumb.webp" width="400" height="576" loading="lazy" alt="Fault codes: Stored codes in plain English, emissions readiness and freeze frame."></button>
-        <figcaption><b>Fault codes</b>Stored codes in plain English, emissions readiness and freeze frame.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/trips.webp" aria-label="Enlarge: Trip computer"><img src="screenshots/trips-thumb.webp" width="400" height="576" loading="lazy" alt="Trip computer: Distance, time, speeds and fuel economy for the last drive."></button>
-        <figcaption><b>Trip computer</b>Distance, time, speeds and fuel economy for the last drive.</figcaption>
-      </figure>
+      <figure class="shot"><button type="button" data-full="screenshots/drive.webp"><img src="screenshots/drive-thumb.webp" loading="lazy" alt="Drive page: Map, speed, tach, vehicle status and last trip."></button><figcaption><b>Drive page</b>Map, speed, tach, and last trip.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/route.webp"><img src="screenshots/route-thumb.webp" loading="lazy" alt="Map search: Search a place and preview route."></button><figcaption><b>Map search</b>Route preview with distance &amp; ETA.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/guidance.webp"><img src="screenshots/guidance-thumb.webp" loading="lazy" alt="Turn-by-turn: Next turn with arrow and KITT voice."></button><figcaption><b>Turn-by-turn</b>Spoken KITT turn prompts.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/kitt.webp"><img src="screenshots/kitt-thumb.webp" loading="lazy" alt="KITT reading fault codes with attitude."></button><figcaption><b>KITT AI</b>Fault codes with attitude.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/gauges.webp"><img src="screenshots/gauges-thumb.webp" loading="lazy" alt="Full wall of live OBD gauges."></button><figcaption><b>Gauges</b>Live OBD diagnostic wall.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/library.webp"><img src="screenshots/library-thumb.webp" loading="lazy" alt="Music library browser."></button><figcaption><b>Music library</b>Spotify, YT Music, or USB.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/codes.webp"><img src="screenshots/codes-thumb.webp" loading="lazy" alt="Stored fault codes in plain English."></button><figcaption><b>Fault codes</b>DTCs + readiness + freeze frame.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/trips.webp"><img src="screenshots/trips-thumb.webp" loading="lazy" alt="Trip computer stats."></button><figcaption><b>Trip computer</b>Distance, time, fuel economy.</figcaption></figure>
     </div>
 
-    <div class="gallery-sub" id="screens-2" style="scroll-margin-top:64px">KITT Launcher.2 · 7" Landscape, 1024×600</div>
+    <div class="gallery-sub" id="screens-2">KITT Launcher.2 · 7" Landscape (1024×600)</div>
     <div class="shots landscape">
-      <figure class="shot">
-        <button type="button" data-full="screenshots/l2-drive.webp" aria-label="Enlarge: Drive page"><img src="screenshots/l2-drive-thumb.webp" width="480" height="281" loading="lazy" alt="Drive page: Map, live gauges and apps side by side, with KITT in side rail."></button>
-        <figcaption><b>Drive page</b>Map, live gauges and apps side by side, with KITT in the side rail.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/l2-kitt.webp" aria-label="Enlarge: Savage KITT"><img src="screenshots/l2-kitt-thumb.webp" width="480" height="281" loading="lazy" alt="Savage KITT: KITT announcing vehicle link and fault codes."></button>
-        <figcaption><b>Savage KITT</b>KITT announcing vehicle link and fault codes in Savage mode.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/l2-gauges.webp" aria-label="Enlarge: Gauges"><img src="screenshots/l2-gauges-thumb.webp" width="480" height="281" loading="lazy" alt="Gauges: A full-height wall of live OBD gauges."></button>
-        <figcaption><b>Gauges</b>Full-height landscape wall of live OBD gauges.</figcaption>
-      </figure>
-      <figure class="shot">
-        <button type="button" data-full="screenshots/l2-codes.webp" aria-label="Enlarge: Fault codes"><img src="screenshots/l2-codes-thumb.webp" width="480" height="281" loading="lazy" alt="Fault codes: Stored codes in plain English."></button>
-        <figcaption><b>Fault codes</b>Stored codes in plain English, with emissions readiness below.</figcaption>
-      </figure>
+      <figure class="shot"><button type="button" data-full="screenshots/l2-drive.webp"><img src="screenshots/l2-drive-thumb.webp" loading="lazy" alt="Launcher.2 Drive page with side rail."></button><figcaption><b>Drive page</b>Map, live gauges, and apps with KITT in the side rail.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/l2-kitt.webp"><img src="screenshots/l2-kitt-thumb.webp" loading="lazy" alt="Savage KITT announcing vehicle link."></button><figcaption><b>Savage KITT</b>Vehicle link and fault codes in Savage mode.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/l2-gauges.webp"><img src="screenshots/l2-gauges-thumb.webp" loading="lazy" alt="Landscape wall of live OBD gauges."></button><figcaption><b>Gauges</b>Full-height landscape wall of live OBD gauges.</figcaption></figure>
+      <figure class="shot"><button type="button" data-full="screenshots/l2-codes.webp"><img src="screenshots/l2-codes-thumb.webp" loading="lazy" alt="Landscape fault codes screen."></button><figcaption><b>Fault codes</b>Stored codes in plain English with readiness below.</figcaption></figure>
+    </div>
+
+    <div class="gallery-sub" id="look">11 Built-In Themes</div>
+    <div class="theme-strip">
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-kitt.webp"><img src="screenshots/theme-kitt-thumb.webp" loading="lazy" alt="KITT theme"></button><figcaption>KITT</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-karr.webp"><img src="screenshots/theme-karr-thumb.webp" loading="lazy" alt="KARR theme"></button><figcaption>KARR</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-nightvision.webp"><img src="screenshots/theme-nightvision-thumb.webp" loading="lazy" alt="Night Vision theme"></button><figcaption>Night Vision</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-superpursuit.webp"><img src="screenshots/theme-superpursuit-thumb.webp" loading="lazy" alt="Super Pursuit theme"></button><figcaption>Super Pursuit</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-retrovfd.webp"><img src="screenshots/theme-retrovfd-thumb.webp" loading="lazy" alt="Retro VFD theme"></button><figcaption>Retro VFD</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-outrun.webp"><img src="screenshots/theme-outrun-thumb.webp" loading="lazy" alt="Outrun theme"></button><figcaption>Outrun</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-stealth.webp"><img src="screenshots/theme-stealth-thumb.webp" loading="lazy" alt="Stealth theme"></button><figcaption>Stealth</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-terminator.webp"><img src="screenshots/theme-terminator-thumb.webp" loading="lazy" alt="Terminator theme"></button><figcaption>Terminator</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-robocop.webp"><img src="screenshots/theme-robocop-thumb.webp" loading="lazy" alt="RoboCop theme"></button><figcaption>RoboCop</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-colorado.webp"><img src="screenshots/theme-colorado-thumb.webp" loading="lazy" alt="The Matrix theme"></button><figcaption>The Matrix</figcaption></figure>
+      <figure class="theme-shot"><button type="button" data-full="screenshots/theme-backtothefuture.webp"><img src="screenshots/theme-backtothefuture-thumb.webp" loading="lazy" alt="Back to the Future theme"></button><figcaption>Back to the Future</figcaption></figure>
     </div>
   </section>
 
-  <!-- The look -->
-  <section id="look">
-    <div class="sec-bar">
-      <h2>The look</h2>
-      <span>11 THEMES · 12 EDITIONS</span>
-    </div>
-    <p class="sec-intro">The scanner light never stops sweeping, and every screen wears the theme you pick.</p>
-    <div class="hw-panel">
-      <h3>11 Themes</h3>
-      <div class="theme-strip">
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-kitt.webp" aria-label="Enlarge: KITT theme"><img src="screenshots/theme-kitt-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the KITT theme"></button><figcaption>KITT</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-karr.webp" aria-label="Enlarge: KARR theme"><img src="screenshots/theme-karr-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the KARR theme"></button><figcaption>KARR</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-nightvision.webp" aria-label="Enlarge: Night Vision theme"><img src="screenshots/theme-nightvision-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the Night Vision theme"></button><figcaption>Night Vision</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-superpursuit.webp" aria-label="Enlarge: Super Pursuit theme"><img src="screenshots/theme-superpursuit-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the Super Pursuit theme"></button><figcaption>Super Pursuit</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-retrovfd.webp" aria-label="Enlarge: Retro VFD theme"><img src="screenshots/theme-retrovfd-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the Retro VFD theme"></button><figcaption>Retro VFD</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-outrun.webp" aria-label="Enlarge: Outrun theme"><img src="screenshots/theme-outrun-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the Outrun theme"></button><figcaption>Outrun</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-stealth.webp" aria-label="Enlarge: Stealth theme"><img src="screenshots/theme-stealth-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the Stealth theme"></button><figcaption>Stealth</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-terminator.webp" aria-label="Enlarge: Terminator theme"><img src="screenshots/theme-terminator-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the Terminator theme"></button><figcaption>Terminator</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-robocop.webp" aria-label="Enlarge: RoboCop theme"><img src="screenshots/theme-robocop-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the RoboCop theme"></button><figcaption>RoboCop</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-colorado.webp" aria-label="Enlarge: The Matrix theme"><img src="screenshots/theme-colorado-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the The Matrix theme"></button><figcaption>The Matrix</figcaption></figure>
-        <figure class="theme-shot"><button type="button" data-full="screenshots/theme-backtothefuture.webp" aria-label="Enlarge: Back to the Future theme"><img src="screenshots/theme-backtothefuture-thumb.webp" width="240" height="345" loading="lazy" alt="Drive page in the Back to the Future theme"></button><figcaption>Back to the Future</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Home screen pages -->
-  <section id="pages">
-    <div class="sec-bar">
-      <h2>Home screen pages</h2>
-      <span>SWIPE</span>
-    </div>
-    <p class="sec-intro">Swipe left and right between pages or tap the page buttons. A swipe starting at the edge always changes page. The Home button always returns you to Drive.</p>
-    <div class="grid-2">
-      <div class="hw-panel">
-        <h3>Drive</h3>
-        <ul class="list">
-          <li><b>Live map</b> (OpenStreetMap) with vehicle status underneath. Side by side on landscape screens.</li>
-          <li><b>Search and turn-by-turn directions</b> with spoken turn prompts.</li>
-          <li><b>Holo vehicle turntable</b> on Holo editions with live PID telemetry callouts.</li>
-        </ul>
-      </div>
-      <div class="hw-panel">
-        <h3>Gauges · Media</h3>
-        <ul class="list">
-          <li><b>Gauges:</b> full wall of OBD gauges. 11 selectable gauge styles.</li>
-          <li><b>Media:</b> real-time 16-band visualizer, streaming radio stations, USB library, and active player controls.</li>
-        </ul>
-      </div>
-      <div class="hw-panel">
-        <h3>AI · Entertainment · Widgets</h3>
-        <ul class="list">
-          <li><b>AI:</b> Gemini, Claude, and Perplexity accounts in tabs.</li>
-          <li><b>Entertainment Hub:</b> Piradex live sports streaming, live TV list, free movies, and retro arcade emulation with gamepad support.</li>
-          <li><b>Widgets:</b> 7 built-in cockpit driver widgets plus any regular Android widgets.</li>
-        </ul>
-      </div>
-      <div class="hw-panel">
-        <h3>Apps</h3>
-        <ul class="list">
-          <li>Search, A–Z jump rail, and most-used smart sorting.</li>
-          <li>Pin favorite apps to the quick dock or hide system utilities.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- KITT, the AI co-pilot -->
+  <!-- 04: KITT AI, Car Scanner & Browser -->
   <section id="kitt">
     <div class="sec-bar">
-      <h2>KITT, the AI co-pilot</h2>
-      <span>VOICE &amp; TELEMETRY</span>
+      <h2>KITT AI, OBD-II Scanner &amp; Browser</h2>
+      <span>Voice · Diagnostics · Ad-Blocked Web</span>
     </div>
-    <p class="sec-intro">Talk or type. Use the mic button, steering-wheel voice key, or "Hey KITT" offline wake-word. Questions include your live OBD readings, trouble codes, and trip summaries.</p>
+
+    <div class="commlink">
+      <b>FLAG COMMLINK // "HEY KITT" OFFLINE WAKE-WORD ACTIVE</b><br>
+      &gt; KITT (Savage): "Coolant is at 194°F and battery is holding 14.1V, Michael. P0420 is still stored—and no, driving faster won't fix the catalytic converter."
+    </div>
+
     <div class="grid-2">
       <div class="hw-panel">
-        <h3>Google Gemini &amp; Perplexity</h3>
+        <h3>KITT AI Co-Pilot <small>GEMINI · PERPLEXITY</small></h3>
         <ul class="list">
-          <li>Fast conversational model with smart diagnostic deep-dive reasoning.</li>
-          <li>Google Search grounding with source citations.</li>
-          <li>Bring your own API key; keys are encrypted in Android Keystore.</li>
+          <li><b>Live Context:</b> Reads live OBD-II telemetry, trouble codes, and trip summaries.</li>
+          <li><b>Personalities:</b> Savage KITT (default), Classic KITT, KARR, plus offline neural voices.</li>
+          <li><b>Security:</b> Bring your own API key—encrypted in Android Keystore.</li>
         </ul>
       </div>
       <div class="hw-panel">
-        <h3>Personalities &amp; Voices</h3>
+        <h3>OBD-II Car Scanner <small>ELM327 BT / BLE / WI-FI</small></h3>
         <ul class="list">
-          <li><b>Savage KITT</b> (default): Hilariously sarcastic, roasts your driving while delivering 100% exact technical telemetry.</li>
-          <li><b>Classic KITT:</b> The polite, protective 1982 TV series voice.</li>
-          <li><b>KARR:</b> Cold, superior, calculating evil twin.</li>
-          <li><b>Offline Neural Voices:</b> High-quality local voice models running directly on device with zero internet.</li>
+          <li><b>Trouble Codes:</b> Stored, pending, and permanent DTCs in plain English + readiness + freeze frame.</li>
+          <li><b>12 Maker Profiles:</b> GM, Ford, Toyota, Stellantis, Honda, Nissan, Hyundai/Kia, VW, BMW, Mercedes, Subaru, Mazda + custom Torque formulas &amp; CSV logging.</li>
+        </ul>
+      </div>
+      <div class="hw-panel wide">
+        <h3>Dashboard Browser &amp; Home Pages <small>DRIVE · GAUGES · MEDIA · AI · APPS</small></h3>
+        <ul class="list">
+          <li><b>Ad-Blocked Tabbed Engine:</b> Pop-up suppression, mobile/desktop switcher, Tampermonkey userscripts, and audio-focus handoff.</li>
+          <li><b>Swipe Navigation:</b> Edge-swipe between Drive (OpenStreetMap + turn-by-turn), Gauges (11 styles), Media, AI, Entertainment, Widgets, and A–Z Apps.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Car scanner -->
-  <section id="scanner">
-    <div class="sec-bar">
-      <h2>Car scanner</h2>
-      <span>OBD-II DIAGNOSTICS</span>
-    </div>
-    <p class="sec-intro">Connect any ELM327-compatible Bluetooth (Classic or BLE) or Wi-Fi adapter for real-time engine telemetry, custom PID formulas, and emission checks.</p>
-    <div class="grid-2">
-      <div class="hw-panel">
-        <h3>Trouble Codes</h3>
-        <ul class="list">
-          <li>Stored, pending, and permanent DTC fault codes explained in plain English.</li>
-          <li>Freeze-frame sensor snapshots and inspection readiness checks.</li>
-          <li>Ask KITT directly to diagnose any trouble code.</li>
-        </ul>
-      </div>
-      <div class="hw-panel">
-        <h3>Live Sensors &amp; Manufacturer PIDs</h3>
-        <ul class="list">
-          <li>Supports GM, Ford, Toyota, Stellantis, Honda, Nissan, Hyundai/Kia, VW, BMW, Mercedes, Subaru, Mazda.</li>
-          <li>Custom Torque-style formula evaluator with multi-PID batching.</li>
-          <li>CSV diagnostic data logging to storage.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Browser -->
-  <section id="browser">
-    <div class="sec-bar">
-      <h2>Browser</h2>
-      <span>STREAMING · AI · GAMES</span>
-    </div>
-    <p class="sec-intro">Dedicated tabbed web engine powering the Stream window, AI assistant page, and Entertainment hub.</p>
-    <div class="grid-2">
-      <div class="hw-panel">
-        <h3>Built for Car Dashboards</h3>
-        <ul class="list">
-          <li>Full ad-blocking engine with pop-up suppression.</li>
-          <li>Automatic mobile/desktop view switcher per site.</li>
-          <li>Tampermonkey-compatible userscript support.</li>
-        </ul>
-      </div>
-      <div class="hw-panel">
-        <h3>Audio Stability</h3>
-        <ul class="list">
-          <li>Maintains background playback across page swipes.</li>
-          <li>Smart audio-focus handoff with navigation and speech synthesis.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Install -->
+  <!-- 05: Install, Changelog & Safety -->
   <section id="install">
     <div class="sec-bar">
-      <h2>Install</h2>
-      <span>APK DOWNLOADS</span>
+      <h2>Install &amp; Release Log</h2>
+      <span>v2.4.1 · Direct GitHub APKs</span>
     </div>
-    <p class="sec-intro">All four editions are distributed directly via GitHub Releases. Free, no ads, no trackers.</p>
+
     <div class="grid-2">
       <div class="hw-panel">
-        <h3>Installation Steps</h3>
+        <h3>Install Steps</h3>
         <ul class="list">
-          <li>Download the <code>.apk</code> for your edition below directly onto your head unit or via USB drive:
-            <ul>
-              <li><a href="https://github.com/PeterPotter1980/KITT/releases?q=kitt-v" style="color:var(--amber)">KITT Launcher APK (Portrait)</a></li>
-              <li><a href="https://github.com/PeterPotter1980/KITT/releases?q=kitt2-v" style="color:var(--amber)">KITT Launcher.2 APK (Landscape)</a></li>
-              <li><a href="https://github.com/PeterPotter1980/KITT/releases?q=holo-landscape-v" style="color:var(--cyan)">KITT Holo Landscape APK</a></li>
-              <li><a href="https://github.com/PeterPotter1980/KITT/releases?q=holo-portrait-v" style="color:var(--sky)">KITT Holo Portrait APK</a></li>
-            </ul>
+          <li>Download your edition APK onto the head unit or USB drive:
+            <a href="https://github.com/PeterPotter1980/KITT/releases?q=kitt-v" style="color:var(--amber)">KITT</a> ·
+            <a href="https://github.com/PeterPotter1980/KITT/releases?q=kitt2-v" style="color:var(--amber)">Launcher.2</a> ·
+            <a href="https://github.com/PeterPotter1980/KITT/releases?q=holo-landscape-v" style="color:var(--cyan)">Holo Landscape</a> ·
+            <a href="https://github.com/PeterPotter1980/KITT/releases?q=holo-portrait-v" style="color:var(--sky)">Holo Portrait</a>
           </li>
-          <li>Tap to install and grant "Unknown Sources" permission.</li>
-          <li>Press the Home button, select your KITT edition, and choose <b>Always</b>.</li>
+          <li>Tap to install and grant "Unknown Sources". Press Home and choose <b>Always</b>.</li>
+          <li>Update in-place anytime via <code>KITT Config → Updates</code>.</li>
         </ul>
       </div>
-      <div class="hw-panel">
-        <h3>In-App Upgrades</h3>
-        <ul class="list">
-          <li>Each edition checks its own release repository automatically via KITT Config → Updates.</li>
-          <li>Seamless in-place updates without losing settings or custom PIDs.</li>
+
+      <div class="hw-panel cyan">
+        <h3>v2.4.1 · Native Video Player &amp; Breathing Hologram</h3>
+        <ul class="list c">
+          <li><b>Media3 Native Player:</b> Direct video links (mp4, webm, mkv, HLS, DASH) open with big Play/Pause and ±10s controls—never hijacked by ad redirects.</li>
+          <li><b>Breathing Hologram:</b> Slow edge bloom, under-vehicle light pool, and glowing tail lamp tuned per theme (off in lite mode).</li>
         </ul>
       </div>
     </div>
-  </section>
-
-  <!-- What's new -->
-  <section id="whats-new">
-    <div class="sec-bar cyan">
-      <h2>What's new</h2>
-      <span>VERSION 2.4.1</span>
-    </div>
-    <p class="sec-intro">In-app updates check GitHub automatically. Direct release pages: <a href="https://github.com/PeterPotter1980/KITT/releases?q=kitt-v" style="color:var(--amber)">KITT Launcher</a> · <a href="https://github.com/PeterPotter1980/KITT/releases?q=kitt2-v" style="color:var(--amber)">KITT Launcher.2</a> · <a href="https://github.com/PeterPotter1980/KITT/releases?q=holo-landscape-v" style="color:var(--cyan)">Holo Landscape</a> · <a href="https://github.com/PeterPotter1980/KITT/releases?q=holo-portrait-v" style="color:var(--sky)">Holo Portrait</a>.</p>
-
-    <div class="hw-panel cyan">
-      <h3>v2.4.1 · Native Video Player &amp; Breathing Hologram</h3>
-      <ul class="list c">
-        <li><b>Native Video Player:</b> Direct video links (mp4, webm, mkv, HLS, DASH) open in a built-in Media3 player with big Play/Pause, &plusmn;10 s and tap-to-seek controls instead of a web page. If a stream won't play, Open in page hands it back to the browser. It only takes a link you tapped in the tab on screen, and never an ad redirect.</li>
-        <li><b>Breathing Hologram:</b> The car and truck now glow with a slow breathing pulse: bloom on the glowing edges, a pool of light under the vehicle and a glowing tail lamp, tuned for every theme (KITT, Terminator, Matrix, Back to the Future, RoboCop and the rest). Off in lite mode.</li>
-      </ul>
-    </div>
 
     <details class="log-item">
-      <summary>v2.3.0 · Clear Codes Fixed, Holo Projector Stage &amp; Video Freeze Fix</summary>
+      <summary>v2.3.0 · Clear Codes Truthful Reporting, Holo Projector Stage &amp; Video Freeze Fix</summary>
       <ul class="list">
-        <li><b>Clear Codes Tells the Truth:</b> If the ECU refuses the clear (usually because the engine is running) the app now says so instead of reporting success, asks the engine and transmission modules directly when the broadcast gets no answer, and explains codes that come straight back or are permanent.</li>
-        <li><b>Holo Projector Stage:</b> A projector base under the hologram with a live tach arc and speed arc, turning ticks, a radar sweep and a light beam with rising data motes, plus scanlines, a colour fringe and an occasional flicker. Tuned for every theme: KITT, Terminator, Matrix, Back to the Future and RoboCop. Off in lite mode.</li>
-        <li><b>Video Freeze Fix:</b> The hologram stops turning while a web page is on screen, and a full-screen request that has nowhere to show is refused so the video plays instead of freezing the launcher.</li>
+        <li><b>Clear Codes Tells the Truth:</b> Reports ECU refusals (e.g. engine running), queries engine/transmission directly, and explains permanent DTCs.</li>
+        <li><b>Holo Projector Stage:</b> Live tach/speed arcs, radar sweep, rising data motes, and scanlines tuned per theme.</li>
+        <li><b>Video Freeze Fix:</b> Pauses hologram rotation while a web page is active and refuses unshowable fullscreen requests.</li>
       </ul>
     </details>
-
     <details class="log-item">
-      <summary>v2.2.0 · Four Dedicated Standalone Editions &amp; Entertainment Hub</summary>
+      <summary>v2.2.0 / v2.1.0 / v2.0.2 · Four Standalone Editions, 3D Turntable, Widgets &amp; Visualizer</summary>
       <ul class="list">
-        <li><b>Four Standalone App Editions:</b> KITT Launcher, KITT Launcher.2, KITT Holo Landscape, and KITT Holo Portrait now build and release independently with dedicated app IDs, tailored UI geometry, and isolated release updater channels.</li>
-        <li><b>3D Holographic Turntable &amp; Touch Rotation:</b> Smooth touch manual rotation and glide physics for Coupe and Truck wireframes across 72 camera angles.</li>
-        <li><b>Direct Vehicle PID Telemetry Callouts:</b> Live sensor badges pinned around the vehicle in 3D space with tap-to-expand telemetry cards (coolant, speed, revs, battery, tire pressures).</li>
-        <li><b>Entertainment Hub (renamed from Games):</b> Overhauled with Piradex live sports streaming, live TV list, free movies/shows, and retro arcade emulation.</li>
-        <li><b>Visual Brand Recognition:</b> High-contrast vector emblems and distinct cards for all streaming portals and games so drivers can identify destinations before tapping.</li>
-        <li><b>Seven Built-In Cockpit Driver Widgets:</b> Nav Quick Dispatcher, Parking Sentry &amp; Car Finder, Attitude Inclinometer, Cabin Sound SPL Meter, Dash Scratchpad, Unit Converter, and Vehicle Emergency Battery Sentry—wrapped in authentic film frames (Terminator, Matrix, RoboCop, Future).</li>
-        <li><b>16-Band Graphic Visualizer &amp; Music Hub:</b> Real-time 16-band audio visualizer with peak hold markers and a dedicated Music &amp; Radio hub with internet radio stations.</li>
-        <li><b>Audio-Focus Protection:</b> Fixed video playback stopping after &lt; 1s on Tubi and streaming services; robust background playback and memory protection.</li>
-      </ul>
-    </details>
-
-    <details class="log-item">
-      <summary>v2.1.0 &amp; v2.0.2 · Holo Callouts, Grid Stage &amp; Safe Mode</summary>
-      <ul class="list">
-        <li><b>v2.1.0 · Holo Callouts:</b> Interactive callout pins around the vehicle with tap-to-expand telemetry cards.</li>
-        <li><b>v2.1.0 · Grid Stage:</b> Hologram grid staging and rounder truck wireframe geometry.</li>
-        <li><b>v2.0.2 · Stability &amp; Safe Mode:</b> Silent restart tracking, Android termination logging, car/truck vehicle pills on Drive.</li>
+        <li><b>v2.2.0:</b> Split into 4 standalone apps; 72-angle 3D turntable; pinned PID callouts; Piradex Entertainment Hub; 7 Driver Widgets; 16-band visualizer; audio-focus protection.</li>
+        <li><b>v2.1.0 &amp; v2.0.2:</b> Interactive Holo callout pins, grid stage, silent restart tracking, car/truck vehicle pills.</li>
       </ul>
     </details>
   </section>
 
-  <!-- Privacy and safety -->
   <section id="safety" class="safety-bay">
-    <h2>Privacy and safety</h2>
+    <h2>Privacy &amp; Read-Only Car Safety</h2>
     <ul class="list">
-      <li><b>API keys</b> are encrypted on the device and never included in backups or problem reports.</li>
-      <li><b>No analytics or tracking.</b> The app only connects to the AI service you chose, Open-Meteo weather, the NHTSA VIN lookup, map tiles, OpenStreetMap routing, and the sites you open.</li>
-      <li><b>The car is read-only.</b> No clearing codes, ECU changes, or write commands unless you press the button for that exact action.</li>
+      <li><b>API keys</b> are encrypted in Android Keystore and excluded from backups/logs.</li>
+      <li><b>Zero tracking:</b> Only connects to your chosen AI service, Open-Meteo, NHTSA VIN lookup, map tiles, OpenStreetMap routing, and sites you open.</li>
+      <li><b>Read-only OBD-II:</b> No clearing codes or ECU writes unless you explicitly press that button.</li>
     </ul>
   </section>
 
   <footer>
-    <span>KITT LAUNCHER · KITT LAUNCHER.2 · KITT HOLO LANDSCAPE · KITT HOLO PORTRAIT · Android 7.0+</span>
-    <span>© 2026 PeterPotter1980. All rights reserved.</span>
+    <span>KITT LAUNCHER · KITT LAUNCHER.2 · KITT HOLO LANDSCAPE · KITT HOLO PORTRAIT</span>
+    <span>Android 7.0+ · © 2026 PeterPotter1980</span>
   </footer>
 </div>
 
@@ -1190,64 +978,38 @@
 const EDS = {
   kitt: {
     title: "KITT Launcher",
-    desc: "The original full-detail cockpit. Laid out for tall 9:16 vertical displays: navigation map on top, instrument dials and apps in the center, and a dedicated multi-touch trip and media dock below.",
-    bullets: [
-      "Full animations at high refresh rates on portrait head units.",
-      "Optimized for vertical dash panels with stacked telemetry clusters."
-    ],
-    pick: "<b>Pick it if</b> your car has a vertical touchscreen (Tesla-style 11\" to 13\") and you want the classic red Knight Rider instrument layout.",
+    desc: "The original full-detail 9:16 vertical cockpit: navigation map on top, instrument dials and apps in the center, and a dedicated multi-touch trip and media dock below.",
+    bullets: ["Full animations at high refresh rates on portrait head units.", "Optimized for vertical dash panels (11\"–13\" Tesla-style)."],
     pkg: "com.aiconsole.knightriderlauncher",
     img: "screenshots/drive-thumb.webp",
-    alt: "KITT Launcher Drive page on a portrait screen",
     url: "https://github.com/PeterPotter1980/KITT/releases?q=kitt-v",
-    dlText: "Download KITT Launcher",
     btnClass: "dash-btn r"
   },
   kitt2: {
     title: "KITT Launcher.2",
-    desc: "Engineered from scratch for widescreen head units. Vertical real estate is protected: navigation controls and KITT AI move to an interactive side rail, while the dock condenses to an ultra-slim driving row.",
-    bullets: [
-      "<b>Auto-scaling:</b> dynamic element sizing across 7\", 8\", 9\", and 10.1\" dash units.",
-      "<b>Hardware Lite Mode:</b> auto-activates on budget 2GB/3GB quad-core units to ensure fluid 60fps operation without dropping frames."
-    ],
-    pick: "<b>Pick it if</b> you have a standard double-DIN landscape head unit (7\" to 10.1\") and want an ultra-responsive classic cockpit.",
+    desc: "Engineered from scratch for widescreen 7\"–10\" head units. Navigation and KITT AI move to an interactive side rail while the dock condenses to an ultra-slim driving row.",
+    bullets: ["Auto-scaling across 7\", 8\", 9\", and 10.1\" dash units (1024×600 to 1280×800).", "Hardware Lite Mode auto-activates on budget 2GB/3GB units for smooth 60fps."],
     pkg: "com.aiconsole.kittlauncher2",
     img: "screenshots/l2-drive-thumb.webp",
-    alt: "KITT Launcher.2 Drive page on a 7 inch landscape screen",
     url: "https://github.com/PeterPotter1980/KITT/releases?q=kitt2-v",
-    dlText: "Download KITT Launcher.2",
     btnClass: "dash-btn a"
   },
   "holo-l": {
     title: "KITT Holo Landscape",
-    desc: "The next-generation holographic interface. A 3D wireframe hologram of your car turns on the Drive page with real-time telemetry callout pins (coolant, speed, revs, battery, tires) anchored in 3D space.",
-    bullets: [
-      "<b>Touch Turntable:</b> swipe to spin the vehicle manually with smooth inertia decay glide; car and truck body styles.",
-      "<b>PID Callout Badges:</b> live data callouts positioned around the vehicle with tap-to-expand data cards.",
-      "<b>Film Cockpits:</b> Terminator T-800 Cyberdyne HUD, RoboCop visor, and DeLorean time circuits."
-    ],
-    pick: "<b>Pick it if</b> your head unit is a landscape widescreen (7\" to 10\") and you want the full 3D interactive holographic turntable experience.",
+    desc: "72-angle Blender 3D wireframe hologram of your car or truck with swipe inertia decay physics and live PID telemetry callout pins anchored in 3D space.",
+    bullets: ["Touch turntable with smooth velocity-decay glide.", "Terminator T-800, RoboCop Visor, and DeLorean film cockpits."],
     pkg: "com.aiconsole.kitthololandscape",
     img: "screenshots/landscape-01-drive-kitt-car-thumb.webp",
-    alt: "KITT Holo Landscape Drive page with 3D hologram vehicle",
     url: "https://github.com/PeterPotter1980/KITT/releases?q=holo-landscape-v",
-    dlText: "Download Holo Landscape",
     btnClass: "dash-btn c"
   },
   "holo-p": {
     title: "KITT Holo Portrait",
-    desc: "The flagship holographic experience tailored for tall vertical screens. Centers the 3D vehicle turntable between upper mission telemetry and lower cockpit quick-controls.",
-    bullets: [
-      "<b>Vertical Staging:</b> full 3D vehicle projection with expanded pitch and elevation perspective.",
-      "<b>Expanded Diagnostics:</b> live PID callouts with extra diagnostic instrumentation cards.",
-      "<b>Film Cockpits:</b> high-density Terminator vision grid, Matrix CRT rain, and DeLorean brushed metal."
-    ],
-    pick: "<b>Pick it if</b> you have a tall portrait display (11\" to 13\" Tesla-style) and want an immersive 3D holographic cockpit.",
+    desc: "Flagship 3D holographic cockpit tailored for tall 11\"–13\" vertical displays. Centers the 3D vehicle turntable between upper mission telemetry and lower quick-controls.",
+    bullets: ["Expanded pitch and elevation 3D perspective.", "High-density Terminator grid, Matrix CRT rain, and DeLorean brushed metal."],
     pkg: "com.aiconsole.kittholoportrait",
     img: "screenshots/portrait-06-drive-back-to-the-future-car-thumb.webp",
-    alt: "KITT Holo Portrait Drive page in Back to the Future theme",
     url: "https://github.com/PeterPotter1980/KITT/releases?q=holo-portrait-v",
-    dlText: "Download Holo Portrait",
     btnClass: "dash-btn s"
   }
 };
@@ -1268,19 +1030,15 @@ document.querySelectorAll(".ed-tab").forEach(btn => {
     document.getElementById("ed-title").textContent = d.title;
     document.getElementById("ed-desc").textContent = d.desc;
     document.getElementById("ed-bullets").innerHTML = d.bullets.map(x => `<li>${x}</li>`).join("");
-    document.getElementById("ed-pick").innerHTML = d.pick;
     document.getElementById("ed-pkg").textContent = d.pkg;
-    const img = document.getElementById("ed-img");
-    img.src = d.img;
-    img.alt = d.alt;
+    document.getElementById("ed-img").src = d.img;
     const dl = document.getElementById("ed-dl");
     dl.href = d.url;
     dl.className = d.btnClass;
-    dl.innerHTML = `${d.dlText} <small>APK</small>`;
   });
 });
 
-// Clips play only while visible; tap for full screen.
+// Video autoplay when visible
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clips = document.querySelectorAll(".clip video");
 if ("IntersectionObserver" in window && !still) {
@@ -1296,7 +1054,7 @@ clips.forEach((v) => v.addEventListener("click", () => {
   v.controls = true; v.play().catch(() => {});
 }));
 
-// Tap a screenshot to view full size.
+// Screenshot lightbox
 const viewer = document.getElementById("viewer");
 document.querySelectorAll("[data-full]").forEach((b) => b.addEventListener("click", () => {
   const img = b.querySelector("img");
